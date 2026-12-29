@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Expense Tracker</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Expenses"><meta name="theme-color" content="#0a0a0d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0d;--ink:#f5efe0;--mute:#a89f8a;--line:rgba(230,194,90,.16);--acc:#e6c25a;--onacc:#1a1405;--bad:#ff7a6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;background:radial-gradient(800px 480px at 90% -8%,rgba(230,194,90,.20),transparent 62%),radial-gradient(640px 460px at -15% 28%,rgba(124,92,214,.16),transparent 62%),linear-gradient(180deg,#100f16,#08080b) fixed}
+main{max-width:520px;margin:0 auto;padding:18px 16px 56px}
+h1{font-size:13px;font-weight:600;margin:0 0 14px;color:var(--mute);letter-spacing:.02em}
+h2{font-size:15px;margin:0 0 12px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero{background:linear-gradient(140deg,rgba(230,194,90,.24),rgba(124,92,214,.12) 62%,rgba(255,255,255,.03));border-color:rgba(230,194,90,.32)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.nav button{width:40px;height:40px;font-size:20px;border-radius:50%;padding:0}
+.mon{font-size:18px;font-weight:600}
+.total{font-size:44px;font-weight:700;letter-spacing:-1px;margin:6px 0 10px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#fbeaa6,#e0b341 55%,#f0a46a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.total.neg{background:none;color:var(--bad);-webkit-text-fill-color:var(--bad)}
+.bar{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+.bar span:first-child{color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.p{background:linear-gradient(135deg,#f3dc84,#c8952c);color:var(--onacc);border-color:transparent;font-weight:600;box-shadow:0 6px 18px rgba(200,149,44,.28)}
+input,select,textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+#mic{display:block;width:100%;padding:16px;font-size:18px;margin-bottom:8px;border-radius:16px}
+#mic.on{background:linear-gradient(135deg,#ff9a8b,#e5483a);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(229,72,58,.35)}
+#st{min-height:20px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.it .d{flex:1;min-width:0;overflow-wrap:anywhere}.it small{display:block;color:var(--mute)}
+.it b{font-variant-numeric:tabular-nums}
+.x{padding:4px 10px;color:var(--mute)}
+.empty{color:var(--mute);padding:6px 0}
+details summary{cursor:pointer;font-weight:600}
+.chip{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:4px 6px 4px 12px;margin:0 6px 6px 0}
+.chip button{border:0;background:none;padding:0 6px;color:var(--mute)}
+textarea{height:90px;font-size:12px}
+.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cb{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.cb .l{width:100px;color:var(--mute)}.cb .t{flex:1;background:rgba(255,255,255,.08);border-radius:8px;height:18px;overflow:hidden}.cb .t i{display:block;height:100%;background:linear-gradient(90deg,#b07d2b,#f3dc84);border-radius:8px}.cb .v{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>Expense Tracker</h1>
+<div id="gs" style="font-size:12px;color:var(--mute);margin:-8px 0 12px;min-height:16px"></div>
+<div class="card" id="bn" style="display:none"></div>
+
+<div class="card hero">
+  <div class="nav"><button id="pv" aria-label="Previous month">‹</button><div class="mon" id="mon"></div><button id="nx" aria-label="Next month">›</button></div>
+  <div class="lab" id="tl" style="margin-top:10px"></div><div class="total" id="tot"></div><div id="bg"></div>
+  <div id="bd"></div>
+</div>
+
+<div class="card"><details><summary>Monthly budget and fixed expenses</summary>
+ <div style="margin-top:12px"><div class="lab" style="margin-bottom:6px">Budget from this month on</div>
+ <div class="row"><input id="bi" inputmode="decimal" placeholder="e.g. 3000" aria-label="Monthly budget"><button id="sb" class="p" style="flex:0 0 auto;margin-bottom:10px">Set budget</button></div>
+ <div class="lab" style="margin-bottom:6px">Fixed expenses, every month</div>
+ <div id="fl"></div>
+ <div class="row" style="margin-top:8px"><input id="fn" placeholder="Rent, loan, insurance" aria-label="Fixed expense name"><input id="fa" inputmode="decimal" placeholder="Amount" aria-label="Fixed amount"></div>
+ <button id="af" style="width:100%">Add fixed expense</button>
+ <p style="color:var(--mute);font-size:13px">Left to spend = budget minus fixed expenses minus the expenses you enter. Both are saved in your CSV.</p></div>
+</details></div>
+
+<div class="card"><h2 id="pt">Spending by category</h2><div id="pie"></div><div id="ch"></div></div>
+
+<div class="card">
+  <button id="mic" class="p">🎙 Tap and say what you spent</button>
+  <div id="st">Try: “Lunch 8 dollars 50 cash” or “Groceries 42.30 on DBS card”.</div>
+  <input id="qe" placeholder="Type or dictate: lunch 8.50 cash" aria-label="Quick entry">
+  <div class="row"><input id="am" inputmode="decimal" placeholder="Amount" aria-label="Amount"><select id="qa" aria-label="Quick amount"><option value="">Quick amount</option><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option><option>100</option><option>200</option></select></div>
+  <input id="nt" placeholder="What was it for?" aria-label="Note">
+  <div class="row"><select id="ca" aria-label="Category"></select><select id="me" aria-label="Payment method"></select></div>
+  <input id="dt" type="date" aria-label="Date">
+  <button id="sv" class="p" style="width:100%">Save expense</button>
+  <button id="cx" style="width:100%;margin-top:8px;display:none">Cancel edit</button>
+</div>
+
+<div class="card"><details><summary>This month’s expenses</summary><div id="ls" style="margin-top:12px"></div></details></div>
+
+<div class="card"><details id="gd"><summary>GitHub sync</summary>
+  <p style="color:var(--mute);font-size:14px;margin:12px 0 10px">Your expenses are saved to a CSV file in a GitHub repo and loaded from it each time you open this page. Use a private repo.</p>
+  <input id="gr" placeholder="Repo, e.g. cheeky84/My-Expenses-data" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <input id="gp" placeholder="File name" value="Expenses.csv" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <input id="gt" type="password" placeholder="Access token (stays on this phone)" autocomplete="off">
+  <div class="row"><button id="gc" class="p">Connect</button><button id="gx">Disconnect</button></div>
+  <div id="gm" style="font-size:14px;color:var(--mute);margin-top:8px"></div>
+</details></div>
+
+<div class="card"><h2>Backup CSV</h2>
+  <p style="color:var(--mute);font-size:14px;margin:0 0 10px">Optional. Download saves a copy of Expenses.csv to your phone, and Import loads one into this page.</p>
+  <div class="row"><button id="sc" class="p">Download CSV</button><button id="ic">Import CSV</button></div>
+  <input id="fi" type="file" accept=".csv,text/csv" hidden>
+  <div id="cs" style="font-size:14px;color:var(--mute);margin-top:8px"></div></div>
+
+<div class="card"><details><summary>My payment methods</summary>
+  <div id="mt" style="margin-top:12px"></div>
+  <div class="row"><input id="nc" placeholder="Card name, e.g. DBS Altitude"><button id="ac" style="flex:0 0 auto;margin-bottom:10px">Add card</button></div>
+</details></div>
+
+<div class="card"><details><summary>Backup to iCloud or Files</summary>
+  <p style="color:var(--mute);font-size:14px">Your data lives in this browser only. To keep a copy in iCloud, copy the backup and paste it into a Note or a text file in Files. To restore, paste it below.</p>
+  <textarea id="bk" aria-label="Backup text"></textarea>
+  <div class="row"><button id="cp">Copy backup</button><button id="rs">Restore from text</button></div>
+  <div id="bs" style="font-size:14px;color:var(--mute);margin-top:8px"></div>
+</details></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>"$"+n.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toLocaleDateString("en-CA");
+const CP="Cash / PayNow",mig=o=>{(o.items||[]).forEach(i=>{if(i.m==="Cash"||i.m==="PayNow")i.m=CP;if(i.c==="Fuel"||i.c==="Charging")i.c="EV Charging"});o.methods=[CP,...[...new Set(o.methods)].filter(x=>x!=="Cash"&&x!=="PayNow"&&x!==CP)];return o};
+let S={methods:[CP],items:[]},M=today().slice(0,7);
+try{const r=localStorage.getItem("exp1");if(r)S=mig(JSON.parse(r))}catch(e){}
+let GH=null,sha=null,ghReady=false,gerr="",busy=false,again=false,tm=null;
+const store=()=>{try{localStorage.setItem("exp1",JSON.stringify(S))}catch(e){}if(GH)try{localStorage.setItem("exp1d","1")}catch(e){}ghSoon()};
+const say=t=>$("#st").textContent=t;
+
+function render(){
+  const [y,m]=M.split("-").map(Number);
+  $("#mon").textContent=new Date(y,m-1,1).toLocaleString("en",{month:"long",year:"numeric"});
+  const L=S.items.filter(i=>i.d.startsWith(M)).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+  const bk=Object.keys(S.budget||{}).filter(k=>k<=M).sort().pop(),bud=bk?S.budget[bk]:null,fx=(S.fixed||[]).filter(f=>f.d.slice(0,7)<=M),fxt=fx.reduce((s,f)=>s+f.a,0),sp=L.reduce((s,i)=>s+i.a,0),left=bud==null?null:bud-fxt-sp;
+  $("#tl").textContent=bud==null?"Spent this month":"Left to spend";
+  $("#tot").textContent=money(left==null?sp:left);$("#tot").classList.toggle("neg",left!=null&&left<0);
+  $("#bg").innerHTML=(bud==null?"":`<div class="bar"><span>Budget</span><span>${money(bud)}</span></div>`)+(fxt?`<div class="bar"><span>Fixed expenses</span><span>− ${money(fxt)}</span></div>`:"")+(bud==null?"":`<div class="bar"><span>Entered expenses</span><span>− ${money(sp)}</span></div>`);
+  $("#bi").placeholder=bud==null?"e.g. 3000":"Now "+money(bud);
+  $("#fl").innerHTML=fx.map(f=>`<div class="it"><div class="d">${esc(f.n)}</div><b>${money(f.a)}</b><button class="x" data-f="${f.id}" aria-label="Remove fixed expense">✕</button></div>`).join("")||'<div class="empty">No fixed expenses yet.</div>';
+  const names=[...new Set([...S.methods,...L.map(i=>i.m)])];
+  $("#bd").innerHTML='<div class="lab" style="margin:12px 0 4px">Entered, by payment method</div>'+names.map(n=>`<div class="bar"><span>${esc(n)}</span><span>${money(L.filter(i=>i.m===n).reduce((s,i)=>s+i.a,0))}</span></div>`).join("");
+  $("#ls").innerHTML=L.length?L.map(i=>`<div class="it"><div class="d">${esc(i.n||"No note")}<small>${esc(i.c||"Others")} · ${esc(i.m)} · ${i.d.slice(8)}/${i.d.slice(5,7)}</small></div><b>${money(i.a)}</b><button class="x" data-e="${i.id}" aria-label="Edit expense">✎</button><button class="x" data-id="${i.id}" aria-label="Delete expense">✕</button></div>`).join(""):'<div class="empty">Nothing recorded this month. Tap the mic to add your first expense.</div>';
+  const ct=CATS.map(c=>[c,L.filter(i=>(i.c||"Others")===c).reduce((s,i)=>s+i.a,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=ct.length?ct[0][1]:1;
+  $("#ch").innerHTML=ct.length?ct.map(([c,v])=>`<div class="cb"><span class="l">${c}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span class="v">${money(v)}</span></div>`).join(""):'<div class="empty">Add an expense to see spending by category.</div>';
+  const PC=[["#f6e08e","#c8952c"],["#ffe9b8","#d9b36a"],["#d9a45a","#8f5d1e"],["#a7b0bd","#5f6877"],["#ff9a66","#d9552a"],["#7fd1c6","#2f8f86"],["#d9b3ee","#8a5bb0"],["#8c8470","#524c3d"],["#6f7bd9","#3b4396"],["#7ff0c4","#1fa77a"]];
+  const parts=ct.map(([c,v])=>({n:c,v,k:CATS.indexOf(c)}));
+  if(bud!=null){if(fxt>0)parts.push({n:"Fixed",v:fxt,k:8});if(left>0)parts.push({n:"Left",v:left,k:9})}
+  const tt=parts.reduce((s,p)=>s+p.v,0),R=74,C=2*Math.PI*R;let off=0;
+  const dot=k=>`linear-gradient(135deg,${PC[k][0]},${PC[k][1]})`;
+  const sl=parts.map(p=>{const len=p.v/tt*C,g=parts.length>1?Math.min(2.5,len*.3):0,x=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="url(#pg${p.k})" stroke-width="30" stroke-dasharray="${Math.max(len-g,.01)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=len;return x}).join("");
+  const df=parts.map(p=>`<linearGradient id="pg${p.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PC[p.k][0]}"/><stop offset="1" stop-color="${PC[p.k][1]}"/></linearGradient>`).join("");
+  const cl="SPENT",cv=sp;
+  $("#pt").textContent=bud==null?"Spending by category":"Where your budget goes";
+  $("#pie").innerHTML=parts.length?`<svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Donut chart of spending${bud==null?"":" and balance left"}" style="display:block;margin:0 auto 12px"><defs>${df}</defs>${sl}<text x="100" y="${bud==null?94:84}" text-anchor="middle" style="fill:var(--mute);font-size:9px;letter-spacing:.12em">${cl}</text><text x="100" y="${bud==null?116:104}" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:700">${money(cv)}</text>${bud==null?"":`<text x="100" y="122" text-anchor="middle" style="fill:${left<0?"var(--bad)":"#7ff0c4"};font-size:10px;font-weight:600">${left<0?"Over by":"Left"} ${money(Math.abs(left))}</text>`}</svg><div style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;margin-bottom:8px">${parts.map(p=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${dot(p.k)};margin-right:5px"></i>${p.n} ${money(p.v)}</span>`).join("")}</div>`:"";
+  const cc=$("#ca").value;$("#ca").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");if(CATS.includes(cc))$("#ca").value=cc;
+  const cur=$("#me").value;
+  $("#me").innerHTML=S.methods.map(n=>`<option>${esc(n)}</option>`).join("");
+  if(S.methods.includes(cur))$("#me").value=cur;
+  $("#mt").innerHTML=S.methods.map((n,i)=>`<span class="chip">${esc(n)}${i>0?`<button data-m="${i}" aria-label="Remove ${esc(n)}">✕</button>`:'<span style="width:6px"></span>'}</span>`).join("");
+}
+function shift(k){const [y,m]=M.split("-").map(Number);const d=new Date(y,m-1+k,1);M=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");render()}
+$("#pv").onclick=()=>shift(-1);$("#nx").onclick=()=>shift(1);
+
+const CATS=["Food","EV Charging","Household","Transport","Shopping","Bills","Health","Others"];
+const KW={Food:/lunch|dinner|breakfast|coffee|meal|food|grocer|restaurant|drink|snack|supper|hawker|tea/,"EV Charging":/charging|charger|supercharg|\bev\b|tesla|bluecharge|sparkcharge|chargepoint/,Household:/household|cleaning|furniture|supplies|laundry|detergent|ikea/,Transport:/taxi|grab|mrt|\bbus\b|parking|toll|train|gojek/,Shopping:/shopping|clothes|shoes|shirt|gadget/,Bills:/\bbill|rent|insurance|utilit|phone|internet/,Health:/doctor|clinic|medicine|pharmacy|dental|hospital/};
+const TIP="Open this page directly in Safari (not inside Claude), or tap the mic on your keyboard to dictate into the Quick entry box.";
+function parse(t){
+  const l=t.toLowerCase();let a=null,m=l.match(/(\d+)\s*(?:dollars?|bucks?)\s*(?:and\s*)?(\d{1,2})(?!\d)/);
+  if(m)a=+m[1]+ +m[2]/100;else{m=l.match(/\d+(?:\.\d+)?/);if(m)a=+m[0]}
+  const meth=S.methods.find(x=>l.includes(x.toLowerCase())||(x===CP&&/cash|pay ?now/.test(l)));
+  let n=t.replace(/\$?\d+(?:\.\d+)?/g," ").replace(/pay ?now|cash/ig," ");
+  S.methods.forEach(x=>{n=n.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig")," ")});
+  n=n.replace(/\b(dollars?|bucks?|cents?|paid|pay|by|with|using|via|spent|spend|on|and|card)\b/ig," ").replace(/\s+/g," ").trim();
+  const c=Object.keys(KW).find(k=>KW[k].test(l))||"Others";return{a,meth,n,c}
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+$("#mic").onclick=()=>{
+  if(!SR){say("Voice isn’t available here. "+TIP);return}
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang="en-SG";rec.interimResults=false;
+  rec.onstart=()=>{$("#mic").classList.add("on");$("#mic").textContent="Listening… tap to stop"};
+  rec.onresult=e=>{const t=e.results[0][0].transcript,p=parse(t);$("#ca").value=p.c;
+    if(p.a!=null)$("#am").value=p.a;$("#nt").value=p.n;if(p.meth)$("#me").value=p.meth;
+    say(`Heard: “${t}”. Check the details, then save.`)};
+  rec.onerror=e=>say(e.error==="no-speech"?"Didn’t hear anything. Tap and try again.":"Voice didn’t start ("+e.error+"). "+TIP);
+  rec.onend=()=>{rec=null;$("#mic").classList.remove("on");$("#mic").textContent="🎙 Tap and say what you spent"};
+  try{rec.start()}catch(e){rec=null;say("Couldn’t start the microphone. "+TIP)}
+};
+$("#dt").value=today();
+const fill=t=>{const p=parse(t);if(p.a!=null)$("#am").value=p.a;$("#nt").value=p.n;$("#ca").value=p.c;if(p.meth)$("#me").value=p.meth;say("Filled from: “"+t+"”. Check, then save.")};
+$("#qe").onchange=()=>{if($("#qe").value.trim())fill($("#qe").value)};
+$("#qa").onchange=()=>{if($("#qa").value)$("#am").value=$("#qa").value};
+let ed=null;
+$("#cx").onclick=()=>{ed=null;$("#sv").textContent="Save expense";$("#cx").style.display="none";["#am","#nt","#qe","#qa"].forEach(k=>$(k).value="");$("#dt").value=today();say("Edit cancelled.")};
+$("#sv").onclick=()=>{
+  const a=parseFloat($("#am").value);
+  if(!(a>0)){say("Enter an amount greater than zero.");return}
+  const d=$("#dt").value||today();
+  if(ed!==null){const it=S.items.find(x=>x.id===ed);if(it){it.a=Math.round(a*100)/100;it.n=$("#nt").value.trim();it.m=$("#me").value;it.c=$("#ca").value;it.d=d}ed=null;$("#sv").textContent="Save expense";$("#cx").style.display="none"}else S.items.push({id:Date.now(),a:Math.round(a*100)/100,n:$("#nt").value.trim(),m:$("#me").value,c:$("#ca").value,d});
+  store();dirty=true;M=d.slice(0,7);$("#am").value="";$("#qe").value="";$("#qa").value="";$("#nt").value="";$("#dt").value=today();say("Saved.");render()
+};
+$("#ls").onclick=e=>{const eb=e.target.closest("[data-e]");if(eb){const i=S.items.find(x=>x.id==eb.dataset.e);if(!i)return;ed=i.id;$("#am").value=i.a;$("#nt").value=i.n||"";$("#ca").value=i.c||"Others";if(![...$("#me").options].some(o=>o.value===i.m)){const o=document.createElement("option");o.textContent=i.m;$("#me").append(o)}$("#me").value=i.m;$("#dt").value=i.d;$("#sv").textContent="Update expense";$("#cx").style.display="block";say("Editing this expense. Change what you need, then tap Update.");$("#am").scrollIntoView({block:"center",behavior:"smooth"});return}const b=e.target.closest("[data-id]");if(!b)return;S.items=S.items.filter(i=>i.id!=b.dataset.id);dirty=true;store();render()};
+$("#ac").onclick=()=>{const n=$("#nc").value.trim();if(!n||S.methods.some(x=>x.toLowerCase()===n.toLowerCase()))return;S.methods.push(n);$("#nc").value="";store();render()};
+$("#mt").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;S.methods.splice(+b.dataset.m,1);store();render()};
+$("#cp").onclick=async()=>{const t=JSON.stringify(S);$("#bk").value=t;
+  try{await navigator.clipboard.writeText(t);$("#bs").textContent="Backup copied. Paste it into Notes or Files."}catch(e){$("#bk").select();$("#bs").textContent="Select the text above and copy it."}};
+$("#rs").onclick=()=>{try{const o=JSON.parse($("#bk").value);if(!Array.isArray(o.items)||!Array.isArray(o.methods))throw 0;S=mig(o);store();render();$("#bs").textContent="Restored "+o.items.length+" expenses."}catch(e){$("#bs").textContent="That text isn’t a valid backup."}};
+const csvq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+const toCSV0=()=>"Date,Amount,Note,Category,Payment\r\n"+[...S.items].sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id).map(i=>[i.d,i.a,csvq(i.n||""),i.c||"Others",csvq(i.m)].join(",")).join("\r\n")+"\r\n";
+function csvRows(t){const R=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==","){r.push(f);f=""}
+ else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";R.push(r);r=[]}else f+=c}
+ if(f!==""||r.length){r.push(f);R.push(r)}return R.filter(x=>x.some(y=>y.trim()))}
+function nd(s){s=s.trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+ if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+ if(m){const y=m[3].length==2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}return null}
+function imp(t,fresh){let add=0;csvRows(t).forEach((r,k)=>{if(k==0&&/date/i.test(r[0]))return;
+ const d=nd(r[0]||""),a=parseFloat(r[1]);if(!d||!(a>=0))return;const ct0=(r[3]||"").trim();
+ if(ct0==="Budget"){S.budget=S.budget||{};if(S.budget[d.slice(0,7)]!==a){S.budget[d.slice(0,7)]=a;add++}return}
+ if(ct0==="Fixed"){const fn=(r[2]||"").trim();S.fixed=S.fixed||[];if(fresh||!S.fixed.some(f=>f.n===fn&&f.a===a&&f.d===d)){S.fixed.push({id:Date.now()+add,a,n:fn,d});add++}return}
+ if(!(a>0))return;
+ const n=(r[2]||"").trim(),cr=(r[3]||"").trim().replace(/^(fuel|charging)$/i,"EV Charging"),c=CATS.includes(cr)?cr:"Others",m0=((r[4]||"").trim()||"Cash").replace(/^(cash|pay ?now)$/i,CP);
+ const m=S.methods.find(x=>x.toLowerCase()===m0.toLowerCase())||m0;
+ if(!fresh&&S.items.some(i=>i.d===d&&i.a===a&&i.n===n&&i.m===m))return;
+ if(!S.methods.includes(m))S.methods.push(m);
+ S.items.push({id:Date.now()+add,a:Math.round(a*100)/100,n,c,m,d});add++});
+ store();render();$("#cs").textContent="Imported "+add+" new expense"+(add==1?"":"s")+"."}
+$("#ic").onclick=()=>$("#fi").click();
+$("#fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>imp(String(rd.result));rd.readAsText(f);e.target.value=""};
+$("#sc").onclick=()=>{const pb=parseFloat($("#bi").value);if(pb>=0){S.budget=S.budget||{};S.budget[M]=pb;$("#bi").value="";store();render()}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv"}));a.download="Expenses.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$("#cs").textContent="Downloaded Expenses.csv."};
+let dirty=false;
+function banner(){const b=$("#bn");
+ if(!GH){b.style.display="block";b.innerHTML='<b>Connect GitHub</b> so your expenses save and load automatically.<div class="row" style="margin-top:10px"><button class="p" id="b1">Set up</button></div>';$("#b1").onclick=()=>{$("#gd").open=true;$("#gd").scrollIntoView({behavior:"smooth",block:"center"})}}
+ else if(gerr){b.style.display="block";b.innerHTML='<b>GitHub sync problem:</b> '+esc(gerr)+'<div class="row" style="margin-top:10px"><button class="p" id="b1">Try again</button></div>';$("#b1").onclick=()=>{ghReady?ghPush():ghLoad()}}
+ else b.style.display="none"}
+const toCSV=()=>toCSV0()+Object.keys(S.budget||{}).sort().map(k=>[k+"-01",S.budget[k],csvq("Monthly budget"),"Budget",""].join(",")+"\r\n").join("")+(S.fixed||[]).map(f=>[f.d,f.a,csvq(f.n),"Fixed",""].join(",")+"\r\n").join("");
+$("#sb").onclick=()=>{const a=parseFloat($("#bi").value);if(!(a>=0)){$("#cs").textContent="Enter a budget amount first.";return}S.budget=S.budget||{};S.budget[M]=a;$("#cs").textContent="Budget set for this month onward.";$("#bi").value="";dirty=true;store();render()};
+$("#af").onclick=()=>{const a=parseFloat($("#fa").value),n=$("#fn").value.trim();if(!(a>0)||!n)return;S.fixed=S.fixed||[];S.fixed.push({id:Date.now(),a:Math.round(a*100)/100,n,d:M+"-01"});$("#fa").value="";$("#fn").value="";dirty=true;store();render()};
+$("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;S.fixed=S.fixed.filter(f=>f.id!=b.dataset.f);dirty=true;store();render()};
+const r0=render;render=function(){r0();banner()};
+render();
+// ---- GitHub sync ----
+try{GH=JSON.parse(localStorage.getItem("gh1")||"null")}catch(e){}
+const hdr=()=>({Authorization:"Bearer "+GH.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+const api=()=>"https://api.github.com/repos/"+GH.repo+"/contents/"+GH.path.split("/").map(encodeURIComponent).join("/");
+const gs=t=>{$("#gs").textContent=t};
+const errMsg=e=>{const c=String(e&&e.message||e);return c==="401"?"The token was rejected. Check that it hasn’t expired.":c==="403"?"The token doesn’t have permission. It needs Contents: read and write.":c==="404"?"Repo not found, or the token can’t access it.":"Couldn’t reach GitHub. Check your connection."};
+const b64=t=>{const u=new TextEncoder().encode(t);let x="";for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(x)};
+async function ghGet(){const r=await fetch(api(),{headers:hdr(),cache:"no-store"});if(r.status===404){sha=null;return null}if(!r.ok)throw new Error(r.status);const j=await r.json();sha=j.sha;return new TextDecoder().decode(Uint8Array.from(atob(String(j.content).replace(/\s/g,"")),c=>c.charCodeAt(0)))}
+async function ghLoad(){if(!GH)return;gs("Loading from GitHub…");
+ try{const t=await ghGet();
+  if(t===null){const rr=await fetch("https://api.github.com/repos/"+GH.repo,{headers:hdr(),cache:"no-store"});if(!rr.ok)throw new Error(rr.status)}
+  else if(dirty)imp(t);
+  else{S={methods:S.methods,items:[],budget:{},fixed:[]};imp(t,true);try{localStorage.removeItem("exp1d")}catch(e){}}
+  $("#cs").textContent="";ghReady=true;gerr="";gs("☁ Synced with GitHub");
+  if(t===null||dirty)ghSoon();
+ }catch(e){gerr=errMsg(e);gs("Couldn’t reach GitHub")}
+ render()}
+function ghSoon(){if(!GH||!ghReady)return;clearTimeout(tm);gs("Saving…");tm=setTimeout(ghPush,1200)}
+async function ghPush(){if(!GH)return;if(busy){again=true;return}busy=true;
+ try{for(let k=0;k<2;k++){
+   const body={message:"Update expenses",content:b64(toCSV())};if(sha)body.sha=sha;
+   const r=await fetch(api(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+   if(r.ok){const j=await r.json();sha=j.content.sha;dirty=false;gerr="";try{localStorage.removeItem("exp1d")}catch(e){}gs("☁ Saved to GitHub");break}
+   if((r.status===409||r.status===422)&&k===0){const t=await ghGet();if(t!==null)imp(t);continue}
+   throw new Error(r.status)}
+ }catch(e){gerr=errMsg(e);gs("Couldn’t save to GitHub")}
+ busy=false;if(again){again=false;ghSoon()}render()}
+if(GH){$("#gr").value=GH.repo;$("#gp").value=GH.path}
+$("#gc").onclick=()=>{
+ const repo=$("#gr").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,"").replace(/\/$/,""),path=($("#gp").value.trim()||"Expenses.csv").replace(/^\//,""),token=$("#gt").value.trim()||(GH&&GH.token)||"";
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){$("#gm").textContent="Enter the repo as owner/name and paste your token.";return}
+ GH={repo,path,token};ghReady=false;sha=null;gerr="";try{localStorage.setItem("gh1",JSON.stringify(GH))}catch(e){}
+ $("#gt").value="";$("#gm").textContent="Connecting…";
+ ghLoad().then(()=>{$("#gm").textContent=gerr?"Couldn’t connect: "+gerr:"Connected. Your data now loads and saves automatically."})};
+$("#gx").onclick=()=>{GH=null;ghReady=false;gerr="";try{localStorage.removeItem("gh1")}catch(e){}gs("");$("#gm").textContent="Disconnected. Your data stays on this phone only.";render()};
+if(GH){try{if(localStorage.getItem("exp1d")==="1")dirty=true}catch(e){}ghLoad()}
+
+</script></body></html>
