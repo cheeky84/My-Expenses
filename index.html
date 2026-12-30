@@ -3,8 +3,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Expenses"><meta name="theme-color" content="#0a0a0d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0d;--ink:#f5efe0;--mute:#a89f8a;--line:rgba(230,194,90,.16);--acc:#e6c25a;--onacc:#1a1405;--bad:#ff7a6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:dark;--bg:#0a0a0d;--ink:#f5efe0;--mute:#a89f8a;--line:rgba(230,194,90,.16);--acc:#e6c25a;--onacc:#1a1405;--bad:#ff7a6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;background:radial-gradient(800px 480px at 90% -8%,rgba(230,194,90,.20),transparent 62%),radial-gradient(640px 460px at -15% 28%,rgba(124,92,214,.16),transparent 62%),linear-gradient(180deg,#100f16,#08080b) fixed}
 main{max-width:520px;margin:0 auto;padding:18px 16px 56px}
@@ -42,11 +42,13 @@ textarea{height:90px;font-size:12px}
 .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .cb{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.cb .l{width:100px;color:var(--mute)}.cb .t{flex:1;background:rgba(255,255,255,.08);border-radius:8px;height:18px;overflow:hidden}.cb .t i{display:block;height:100%;background:linear-gradient(90deg,#b07d2b,#f3dc84);border-radius:8px}.cb .v{width:76px;text-align:right;font-variant-numeric:tabular-nums}
 #ys{scrollbar-width:none}#ys::-webkit-scrollbar{display:none}
+@media (min-width:600px){main{max-width:1120px;padding-left:20px;padding-right:20px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}}
 </style></head><body><main>
 <h1>Expense Tracker</h1>
 <div id="gs" style="font-size:12px;color:var(--mute);margin:-8px 0 12px;min-height:16px"></div>
 <div class="card" id="bn" style="display:none"></div>
 
+<div class="cols"><div class="c1">
 <div class="card"><h2 id="yt">Year overview</h2><div id="yc"></div></div>
 
 <div class="card hero">
@@ -57,6 +59,7 @@ textarea{height:90px;font-size:12px}
 
 <div class="card"><h2 id="pt">Spending by category</h2><div id="pie"></div><div id="ch"></div></div>
 
+</div><div class="c2">
 <div class="card">
   <button id="mic" class="p">🎙 Tap and say what you spent</button>
   <div id="st">Try: “Lunch 8 dollars 50 cash” or “Groceries 42.30 on DBS card”.</div>
@@ -95,6 +98,7 @@ textarea{height:90px;font-size:12px}
   <div class="row"><button id="gc" class="p">Connect</button><button id="gx">Disconnect</button></div>
   <div id="gm" style="font-size:14px;color:var(--mute);margin-top:8px"></div>
 </details></div>
+</div></div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
