@@ -10,7 +10,8 @@ body{margin:0;color:var(--ink);font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",sys
 main{max-width:520px;margin:0 auto;padding:18px 16px 56px}
 h1{font-size:13px;font-weight:600;margin:0 0 14px;color:var(--mute);letter-spacing:.02em}
 h2{font-size:15px;margin:0 0 12px}
-.card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+input{-webkit-user-select:text;user-select:text}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
 .hero{background:linear-gradient(140deg,rgba(230,194,90,.24),rgba(124,92,214,.12) 62%,rgba(255,255,255,.03));border-color:rgba(230,194,90,.32)}
 .nav{display:flex;align-items:center;justify-content:space-between}
 .nav button{width:40px;height:40px;font-size:20px;border-radius:50%;padding:0}
@@ -40,26 +41,19 @@ details summary{cursor:pointer;font-weight:600}
 textarea{height:90px;font-size:12px}
 .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .cb{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.cb .l{width:100px;color:var(--mute)}.cb .t{flex:1;background:rgba(255,255,255,.08);border-radius:8px;height:18px;overflow:hidden}.cb .t i{display:block;height:100%;background:linear-gradient(90deg,#b07d2b,#f3dc84);border-radius:8px}.cb .v{width:76px;text-align:right;font-variant-numeric:tabular-nums}
+#ys{scrollbar-width:none}#ys::-webkit-scrollbar{display:none}
 </style></head><body><main>
 <h1>Expense Tracker</h1>
 <div id="gs" style="font-size:12px;color:var(--mute);margin:-8px 0 12px;min-height:16px"></div>
 <div class="card" id="bn" style="display:none"></div>
+
+<div class="card"><h2 id="yt">Year overview</h2><div id="yc"></div></div>
 
 <div class="card hero">
   <div class="nav"><button id="pv" aria-label="Previous month">‹</button><div class="mon" id="mon"></div><button id="nx" aria-label="Next month">›</button></div>
   <div class="lab" id="tl" style="margin-top:10px"></div><div class="total" id="tot"></div><div id="bg"></div>
   <div id="bd"></div>
 </div>
-
-<div class="card"><details><summary>Monthly budget and fixed expenses</summary>
- <div style="margin-top:12px"><div class="lab" style="margin-bottom:6px">Budget from this month on</div>
- <div class="row"><input id="bi" inputmode="decimal" placeholder="e.g. 3000" aria-label="Monthly budget"><button id="sb" class="p" style="flex:0 0 auto;margin-bottom:10px">Set budget</button></div>
- <div class="lab" style="margin-bottom:6px">Fixed expenses, every month</div>
- <div id="fl"></div>
- <div class="row" style="margin-top:8px"><input id="fn" placeholder="Rent, loan, insurance" aria-label="Fixed expense name"><input id="fa" inputmode="decimal" placeholder="Amount" aria-label="Fixed amount"></div>
- <button id="af" style="width:100%">Add fixed expense</button>
- <p style="color:var(--mute);font-size:13px">Left to spend = budget minus fixed expenses minus the expenses you enter. Both are saved in your CSV.</p></div>
-</details></div>
 
 <div class="card"><h2 id="pt">Spending by category</h2><div id="pie"></div><div id="ch"></div></div>
 
@@ -77,6 +71,22 @@ textarea{height:90px;font-size:12px}
 
 <div class="card"><details><summary>This month’s expenses</summary><div id="ls" style="margin-top:12px"></div></details></div>
 
+<div class="card"><details><summary>Monthly budget and fixed expenses</summary>
+ <div style="margin-top:12px"><div class="lab" style="margin-bottom:6px">Budget from this month on</div>
+ <div class="row"><input id="bi" inputmode="decimal" placeholder="e.g. 3000" aria-label="Monthly budget"><button id="sb" class="p" style="flex:0 0 auto;margin-bottom:10px">Set budget</button></div>
+ <div id="bm" style="font-size:14px;color:var(--mute);margin:-4px 0 10px"></div>
+  <div class="lab" style="margin-bottom:6px">Fixed expenses, every month</div>
+ <div id="fl"></div>
+ <div class="row" style="margin-top:8px"><input id="fn" placeholder="Rent, loan, insurance" aria-label="Fixed expense name"><input id="fa" inputmode="decimal" placeholder="Amount" aria-label="Fixed amount"></div>
+ <button id="af" style="width:100%">Add fixed expense</button>
+ <p style="color:var(--mute);font-size:13px">Left to spend = budget minus fixed expenses minus the expenses you enter. Both are saved in your CSV.</p></div>
+</details></div>
+
+<div class="card"><details><summary>My payment methods</summary>
+  <div id="mt" style="margin-top:12px"></div>
+  <div class="row"><input id="nc" placeholder="Card name, e.g. DBS Altitude"><button id="ac" style="flex:0 0 auto;margin-bottom:10px">Add card</button></div>
+</details></div>
+
 <div class="card"><details id="gd"><summary>GitHub sync</summary>
   <p style="color:var(--mute);font-size:14px;margin:12px 0 10px">Your expenses are saved to a CSV file in a GitHub repo and loaded from it each time you open this page. Use a private repo.</p>
   <input id="gr" placeholder="Repo, e.g. cheeky84/My-Expenses-data" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -84,24 +94,6 @@ textarea{height:90px;font-size:12px}
   <input id="gt" type="password" placeholder="Access token (stays on this phone)" autocomplete="off">
   <div class="row"><button id="gc" class="p">Connect</button><button id="gx">Disconnect</button></div>
   <div id="gm" style="font-size:14px;color:var(--mute);margin-top:8px"></div>
-</details></div>
-
-<div class="card"><h2>Backup CSV</h2>
-  <p style="color:var(--mute);font-size:14px;margin:0 0 10px">Optional. Download saves a copy of Expenses.csv to your phone, and Import loads one into this page.</p>
-  <div class="row"><button id="sc" class="p">Download CSV</button><button id="ic">Import CSV</button></div>
-  <input id="fi" type="file" accept=".csv,text/csv" hidden>
-  <div id="cs" style="font-size:14px;color:var(--mute);margin-top:8px"></div></div>
-
-<div class="card"><details><summary>My payment methods</summary>
-  <div id="mt" style="margin-top:12px"></div>
-  <div class="row"><input id="nc" placeholder="Card name, e.g. DBS Altitude"><button id="ac" style="flex:0 0 auto;margin-bottom:10px">Add card</button></div>
-</details></div>
-
-<div class="card"><details><summary>Backup to iCloud or Files</summary>
-  <p style="color:var(--mute);font-size:14px">Your data lives in this browser only. To keep a copy in iCloud, copy the backup and paste it into a Note or a text file in Files. To restore, paste it below.</p>
-  <textarea id="bk" aria-label="Backup text"></textarea>
-  <div class="row"><button id="cp">Copy backup</button><button id="rs">Restore from text</button></div>
-  <div id="bs" style="font-size:14px;color:var(--mute);margin-top:8px"></div>
 </details></div>
 </main>
 <script>
@@ -191,9 +183,6 @@ $("#sv").onclick=()=>{
 $("#ls").onclick=e=>{const eb=e.target.closest("[data-e]");if(eb){const i=S.items.find(x=>x.id==eb.dataset.e);if(!i)return;ed=i.id;$("#am").value=i.a;$("#nt").value=i.n||"";$("#ca").value=i.c||"Others";if(![...$("#me").options].some(o=>o.value===i.m)){const o=document.createElement("option");o.textContent=i.m;$("#me").append(o)}$("#me").value=i.m;$("#dt").value=i.d;$("#sv").textContent="Update expense";$("#cx").style.display="block";say("Editing this expense. Change what you need, then tap Update.");$("#am").scrollIntoView({block:"center",behavior:"smooth"});return}const b=e.target.closest("[data-id]");if(!b)return;S.items=S.items.filter(i=>i.id!=b.dataset.id);dirty=true;store();render()};
 $("#ac").onclick=()=>{const n=$("#nc").value.trim();if(!n||S.methods.some(x=>x.toLowerCase()===n.toLowerCase()))return;S.methods.push(n);$("#nc").value="";store();render()};
 $("#mt").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;S.methods.splice(+b.dataset.m,1);store();render()};
-$("#cp").onclick=async()=>{const t=JSON.stringify(S);$("#bk").value=t;
-  try{await navigator.clipboard.writeText(t);$("#bs").textContent="Backup copied. Paste it into Notes or Files."}catch(e){$("#bk").select();$("#bs").textContent="Select the text above and copy it."}};
-$("#rs").onclick=()=>{try{const o=JSON.parse($("#bk").value);if(!Array.isArray(o.items)||!Array.isArray(o.methods))throw 0;S=mig(o);store();render();$("#bs").textContent="Restored "+o.items.length+" expenses."}catch(e){$("#bs").textContent="That text isn’t a valid backup."}};
 const csvq=v=>'"'+String(v).replace(/"/g,'""')+'"';
 const toCSV0=()=>"Date,Amount,Note,Category,Payment\r\n"+[...S.items].sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id).map(i=>[i.d,i.a,csvq(i.n||""),i.c||"Others",csvq(i.m)].join(",")).join("\r\n")+"\r\n";
 function csvRows(t){const R=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
@@ -215,21 +204,51 @@ function imp(t,fresh){let add=0;csvRows(t).forEach((r,k)=>{if(k==0&&/date/i.test
  if(!fresh&&S.items.some(i=>i.d===d&&i.a===a&&i.n===n&&i.m===m))return;
  if(!S.methods.includes(m))S.methods.push(m);
  S.items.push({id:Date.now()+add,a:Math.round(a*100)/100,n,c,m,d});add++});
- store();render();$("#cs").textContent="Imported "+add+" new expense"+(add==1?"":"s")+"."}
-$("#ic").onclick=()=>$("#fi").click();
-$("#fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>imp(String(rd.result));rd.readAsText(f);e.target.value=""};
-$("#sc").onclick=()=>{const pb=parseFloat($("#bi").value);if(pb>=0){S.budget=S.budget||{};S.budget[M]=pb;$("#bi").value="";store();render()}
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv"}));a.download="Expenses.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$("#cs").textContent="Downloaded Expenses.csv."};
+ store();render()}
 let dirty=false;
 function banner(){const b=$("#bn");
  if(!GH){b.style.display="block";b.innerHTML='<b>Connect GitHub</b> so your expenses save and load automatically.<div class="row" style="margin-top:10px"><button class="p" id="b1">Set up</button></div>';$("#b1").onclick=()=>{$("#gd").open=true;$("#gd").scrollIntoView({behavior:"smooth",block:"center"})}}
  else if(gerr){b.style.display="block";b.innerHTML='<b>GitHub sync problem:</b> '+esc(gerr)+'<div class="row" style="margin-top:10px"><button class="p" id="b1">Try again</button></div>';$("#b1").onclick=()=>{ghReady?ghPush():ghLoad()}}
  else b.style.display="none"}
 const toCSV=()=>toCSV0()+Object.keys(S.budget||{}).sort().map(k=>[k+"-01",S.budget[k],csvq("Monthly budget"),"Budget",""].join(",")+"\r\n").join("")+(S.fixed||[]).map(f=>[f.d,f.a,csvq(f.n),"Fixed",""].join(",")+"\r\n").join("");
-$("#sb").onclick=()=>{const a=parseFloat($("#bi").value);if(!(a>=0)){$("#cs").textContent="Enter a budget amount first.";return}S.budget=S.budget||{};S.budget[M]=a;$("#cs").textContent="Budget set for this month onward.";$("#bi").value="";dirty=true;store();render()};
+$("#sb").onclick=()=>{const a=parseFloat($("#bi").value);if(!(a>=0)){$("#bm").textContent="Enter a budget amount first.";return}S.budget=S.budget||{};S.budget[M]=a;$("#bm").textContent="Budget set for this month onward.";$("#bi").value="";dirty=true;store();render()};
 $("#af").onclick=()=>{const a=parseFloat($("#fa").value),n=$("#fn").value.trim();if(!(a>0)||!n)return;S.fixed=S.fixed||[];S.fixed.push({id:Date.now(),a:Math.round(a*100)/100,n,d:M+"-01"});$("#fa").value="";$("#fn").value="";dirty=true;store();render()};
 $("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;S.fixed=S.fixed.filter(f=>f.id!=b.dataset.f);dirty=true;store();render()};
-const r0=render;render=function(){r0();banner()};
+function yearChart(){
+ const y=M.slice(0,4),cur=today().slice(0,7),bk=Object.keys(S.budget||{}).sort();
+ const PG=[["#f6e08e","#c8952c"],["#ffe9b8","#d9b36a"],["#d9a45a","#8f5d1e"],["#a7b0bd","#5f6877"],["#ff9a66","#d9552a"],["#7fd1c6","#2f8f86"],["#d9b3ee","#8a5bb0"],["#8c8470","#524c3d"],["#6f7bd9","#3b4396"]];
+ const rows=[...Array(12)].map((_,i)=>{const m=y+"-"+String(i+1).padStart(2,"0"),its=S.items.filter(x=>x.d.slice(0,7)===m),sp=its.reduce((q,x)=>q+x.a,0),fx=(m<=cur||its.length)?(S.fixed||[]).filter(f=>f.d.slice(0,7)<=m).reduce((q,f)=>q+f.a,0):0,k=bk.filter(x=>x<=m).pop(),seg=Array(9).fill(0);
+  its.forEach(x=>{seg[CATS.indexOf(CATS.includes(x.c)?x.c:"Others")]+=x.a});seg[8]=fx;
+  return{m,t:sp+fx,b:k?S.budget[k]:null,seg}});
+ const mx=Math.max(1,...rows.map(r=>Math.max(r.t,r.b||0))),H=128,B=142,LT="JFMAMJJASOND";
+ const tot=rows.reduce((q,r)=>q+r.t,0),n=rows.filter(r=>r.t>0).length,hasB=rows.some(r=>r.b!=null);
+ const lab=(r,i,sel)=>`<text x="${i*30+15}" y="160" text-anchor="middle" style="fill:${sel?"var(--acc)":"var(--mute)"};font-size:11px;font-weight:${sel?700:400}">${LT[i]}</text>`;
+ const tick=(r,x)=>r.b!=null?`<rect x="${x-2}" y="${B-r.b/mx*H-1}" width="26" height="2" rx="1" fill="#7ff0c4"/>`:"";
+ const hit=i=>`<rect x="${i*30}" y="0" width="30" height="170" fill="transparent"/>`;
+ const bars=rows.map((r,i)=>{const x=i*30+4,h=r.t/mx*H,sel=r.m===M;
+  let g=`<g data-m="${r.m}" style="cursor:pointer">${hit(i)}`;
+  if(r.t>0)g+=`<rect x="${x}" y="${B-h}" width="22" height="${h}" rx="5" fill="url(#yg)" opacity="${sel?1:.5}"/>`;
+  g+=tick(r,x);
+  if(sel&&r.t>0)g+=`<text x="${Math.min(Math.max(x+11,28),332)}" y="${B-h-5}" text-anchor="middle" style="fill:var(--ink);font-size:10px;font-weight:700">${money(r.t)}</text>`;
+  return g+lab(r,i,sel)+`</g>`}).join("");
+ const stk=rows.map((r,i)=>{const x=i*30+4,sel=r.m===M;let yb=B;
+  let g=`<g data-m="${r.m}" style="cursor:pointer" opacity="${sel?1:.6}">${hit(i)}`;
+  r.seg.forEach((v,k)=>{if(v>0){const h=v/mx*H;yb-=h;g+=`<rect x="${x}" y="${yb}" width="22" height="${h}" fill="url(#yd${k})"/>`}});
+  return g+tick(r,x)+lab(r,i,sel)+`</g>`}).join("");
+ const used=PG.map((_,k)=>k).filter(k=>rows.some(r=>r.seg[k]>0));
+ const dot=k=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,${PG[k][0]},${PG[k][1]});margin-right:5px"></span>`;
+ const svg=(defs,inner,lbl)=>`<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="${lbl}" style="display:block"><defs>${defs}</defs><line x1="0" x2="360" y1="143" y2="143" stroke="rgba(255,255,255,.12)"/>${inner}</svg>`;
+ const g1=`<linearGradient id="yg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e08e"/><stop offset="1" stop-color="#c8952c"/></linearGradient>`;
+ const g2=PG.map((c,k)=>`<linearGradient id="yd${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join("");
+ const bl=hasB?'<span style="display:inline-block;width:14px;height:2px;background:#7ff0c4;margin:0 5px 3px 0"></span>Budget':"";
+ const p1=svg(g1,bars,"Spending for each month of "+y)+`<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px"><span>Total ${money(tot)}</span><span>Average ${money(n?tot/n:0)} a month</span></div><div style="font-size:12px;color:var(--mute);margin-top:6px">${dot(0)}Spent, including fixed ${bl?" &nbsp; "+bl:""}. Tap a month to open it. Swipe for the breakdown.</div>`;
+ const p2=svg(g2,stk,"Spending by category for each month of "+y)+`<div style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:8px">${used.map(k=>`<span>${dot(k)}${k<8?CATS[k]:"Fixed"}</span>`).join("")}${bl?`<span>${bl}</span>`:""}</div><div style="font-size:12px;color:var(--mute);margin-top:6px">Tap a month to open it. Swipe back for the overview.</div>`;
+ const old=$("#ys"),pg=old?Math.round(old.scrollLeft/(old.clientWidth||1)):0;
+ $("#yc").innerHTML=`<div id="ys" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch"><div style="flex:0 0 100%;min-width:0;scroll-snap-align:start">${p1}</div><div style="flex:0 0 100%;min-width:0;scroll-snap-align:start;padding-left:2px">${p2}</div></div><div style="display:flex;justify-content:center;gap:8px;margin-top:10px"><i id="d0" data-p="0" style="width:8px;height:8px;border-radius:50%;background:var(--acc)"></i><i id="d1" data-p="1" style="width:8px;height:8px;border-radius:50%;background:var(--acc)"></i></div>`;
+ const ys=$("#ys"),setP=q=>{$("#yt").textContent=y+(q?" breakdown":" overview");$("#d0").style.opacity=q?.3:1;$("#d1").style.opacity=q?1:.3};
+ ys.scrollLeft=pg*ys.clientWidth;setP(pg);ys.onscroll=()=>setP(Math.round(ys.scrollLeft/(ys.clientWidth||1)))}
+$("#yc").onclick=e=>{const d=e.target.closest("[data-p]");if(d){const w=$("#ys");w.scrollTo({left:d.dataset.p*w.clientWidth,behavior:"smooth"});return}const g=e.target.closest("[data-m]");if(g){M=g.dataset.m;render()}};
+const r0=render;render=function(){r0();banner();yearChart()};
 render();
 // ---- GitHub sync ----
 try{GH=JSON.parse(localStorage.getItem("gh1")||"null")}catch(e){}
@@ -244,7 +263,7 @@ async function ghLoad(){if(!GH)return;gs("Loading from GitHub…");
   if(t===null){const rr=await fetch("https://api.github.com/repos/"+GH.repo,{headers:hdr(),cache:"no-store"});if(!rr.ok)throw new Error(rr.status)}
   else if(dirty)imp(t);
   else{S={methods:S.methods,items:[],budget:{},fixed:[]};imp(t,true);try{localStorage.removeItem("exp1d")}catch(e){}}
-  $("#cs").textContent="";ghReady=true;gerr="";gs("☁ Synced with GitHub");
+  ghReady=true;gerr="";gs("☁ Synced with GitHub");
   if(t===null||dirty)ghSoon();
  }catch(e){gerr=errMsg(e);gs("Couldn’t reach GitHub")}
  render()}
