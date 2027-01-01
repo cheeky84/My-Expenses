@@ -40,6 +40,5 @@ Date,Amount,Note,Category,Payment
 2026-12-31,9.2,"Dinner",Food,"Cash / PayNow"
 2026-12-31,7.3,"Dinner - Scarlett",Food,"POSB Credit Card"
 2027-01-01,17,"Breakfast",Food,"Cash / PayNow"
-2027-01-01,17,"",Food,"Cash / PayNow"
 2026-11-01,3000,"Monthly budget",Budget,
 2026-11-01,1650,"Car installment",Fixed,
